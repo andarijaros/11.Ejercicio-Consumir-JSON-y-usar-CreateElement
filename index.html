@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Objeto Tombola</h1>
+    <ol id="descripcion"></ol>
+    <script>
+        fetch ('tombola.json')
+        .then(response=> response.json ())
+        .then(atributos=>{
+            for (let i =0; i<atributos.producto.length;i++) {
+                let atributosLista = document.createElement("li");
+                atributosLista.innerHTML = atributos.producto[i];
+                document.getElementById("descripcion").appendChild(atributosLista)
+            }
+        })
+    </script>
+</body>
+</html>
